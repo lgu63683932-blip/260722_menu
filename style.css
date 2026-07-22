@@ -1,0 +1,228 @@
+:root {
+  --color-background: #ffffff;
+  --color-surface: #faf9f7;
+  --color-border: #e5e2dd;
+  --color-text: #1c1b1a;
+  --color-text-muted: #6f6a64;
+  --color-text-inverse: #ffffff;
+  --color-dark: #1f1d1b;
+
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-16: 64px;
+
+  --radius-md: 12px;
+
+  --shadow-md: 0 12px 24px rgba(0, 0, 0, 0.18);
+
+  --transition-fast: 150ms ease;
+  --transition-base: 200ms ease;
+
+  --container-max: 1280px;
+
+  --font-size-logo: 20px;
+  --font-size-nav: 16px;
+  --font-size-submenu: 15px;
+  --font-size-heading: 22px;
+  --font-size-body: 15px;
+
+  --z-header: 100;
+  --z-dropdown: 200;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  color: var(--color-text);
+  background-color: var(--color-background);
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible,
+.main-nav__link:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding-left: clamp(var(--space-6), 5vw, var(--space-16));
+  padding-right: clamp(var(--space-6), 5vw, var(--space-16));
+}
+
+.site-header {
+  position: relative;
+  z-index: var(--z-header);
+  background-color: var(--color-background);
+}
+
+.site-header__top {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  padding-top: var(--space-6);
+  padding-bottom: var(--space-6);
+}
+
+.logo__text {
+  font-size: var(--font-size-logo);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.main-nav {
+  position: relative;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.main-nav__inner {
+  padding-top: var(--space-4);
+  padding-bottom: var(--space-4);
+}
+
+.main-nav__list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-8);
+}
+
+.main-nav__link {
+  display: inline-block;
+  font-size: var(--font-size-nav);
+  font-weight: 500;
+}
+
+.mega-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: var(--color-dark);
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity var(--transition-base), transform var(--transition-base), visibility var(--transition-base);
+  z-index: var(--z-dropdown);
+}
+
+.main-nav:hover .mega-menu,
+.main-nav:focus-within .mega-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.mega-menu__inner {
+  padding-top: var(--space-8);
+  padding-bottom: var(--space-8);
+}
+
+.mega-menu__groups {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-8);
+}
+
+.mega-menu__title {
+  margin: 0 0 var(--space-4);
+  color: var(--color-text-inverse);
+  font-size: var(--font-size-submenu);
+  font-weight: 700;
+}
+
+.sub-menu__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.sub-menu__link {
+  display: inline-block;
+  transform-origin: left center;
+  color: var(--color-text-inverse);
+  font-size: var(--font-size-submenu);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  transition: transform var(--transition-fast), text-decoration-color var(--transition-fast);
+}
+
+.sub-menu__link:hover,
+.sub-menu__link:focus-visible {
+  transform: scale(1.08);
+  text-decoration-color: currentColor;
+}
+
+.menu-section__title-bar {
+  background-color: var(--color-surface);
+}
+
+.menu-section__title {
+  margin: 0;
+  padding: var(--space-6) 0;
+  font-size: var(--font-size-heading);
+  font-weight: 700;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-6);
+  padding: var(--space-8) 0;
+}
+
+.menu-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.menu-card__image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+}
+
+.menu-card__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.menu-card__name {
+  margin: var(--space-3) 0 0;
+  font-size: var(--font-size-body);
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .main-nav__list,
+  .mega-menu__groups,
+  .menu-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
